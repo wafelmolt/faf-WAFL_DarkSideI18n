@@ -50,7 +50,8 @@ python3 tools/verifier_xliff.py && python3 tools/xliff2lua.py && python3 tools/v
 Le dossier `mod/WAFL_DarkSideI18n` est alors complet et peut être copié dans `mods/`.
 
 ## Récupérer la traduction à jour
-Les fichiers `xliff/*.xlf` de `main`, ou l'artefact `traductions-…` de chaque CI (joint aussi à chaque
+Dans le mod installé : `WAFL_DarkSideI18n/xliff/<langue>.xlf` (joint à l'archive). Sinon, les fichiers
+`xliff/*.xlf` de `main`, ou l'artefact `traductions-…` de chaque CI (joint aussi à chaque
 Release).
 
 ## Contribuer

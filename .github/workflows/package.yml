@@ -72,6 +72,9 @@ jobs:
           P="dist/${{ steps.name.outputs.pkg }}"
           mkdir -p "$P"
           cp -r mod/WAFL_DarkSideI18n "$P/"
+          # XLIFF joints au mod : d'autres mods (ex. le pont de LLM Commander) lisent
+          # <dossier du mod>/xliff/<langue>.xlf pour suivre la version installée.
+          cp -r xliff "$P/WAFL_DarkSideI18n/"
           mkdir -p dist/traductions && cp xliff/*.xlf dist/traductions/
           (cd dist && zip -qr "${{ steps.name.outputs.pkg }}.zip" "${{ steps.name.outputs.pkg }}")
 
