@@ -1,0 +1,140 @@
+res_ab_rebirth_name	Renaissance
+res_ab_vetfury_name	Furie du vétéran
+res_ab_trance_name	Transe guerrière
+res_ab_doublevolley_name	Double salve
+res_ab_crit_name	Coup critique
+res_ab_laststand_name	Dernier rempart
+res_ab_ram_name	Bélier
+res_ab_discipline_name	Discipline
+res_ab_hospital_name	Hôpital de campagne
+res_ab_shieldall_name	Boucliers personnels
+res_spec_rpinc_name	Revenu de PR passif
+res_ab_plague_name	Champ de peste
+res_ab_soulharvest_name	Moisson d'âmes
+res_ab_deathdealer_name	Faucheur
+res_ab_salvage_name	Récupération
+res_ab_camouflage_name	Camouflage
+res_ab_optics_name	Optique de sniper
+res_ab_sensornet_name	Réseau de capteurs
+res_ab_battlerecon_name	Reconnaissance en force
+res_ab_repairdebt_name	Corvée de réparation
+res_ab_shieldrecycle_name	Endurance des boucliers
+res_ab_invest_name	Investissement
+res_ab_flak_name	Barrage de DCA
+res_ab_shrapnel_name	Mort à fragmentation
+res_ab_sheath_name	Terreur des vétérans
+res_ab_vetsteel_name	Acier du vétéran
+res_ab_thunder_name	Salve tonnerre
+res_ab_bloodpact_name	Pacte de sang
+res_ab_backtoback_name	Dos à dos
+res_ab_wareco_name	Économie de guerre
+res_ab_autofix_name	Autoréparation
+res_sup_arty_name	Frappe d'artillerie
+res_sup_mlr_name	Salve de lance-roquettes
+res_sup_teleport_name	Téléportation de masse
+res_sup_blackhole_name	Champ de trous noirs
+res_sup_scan_name	Scan stratégique
+res_sup_teleport_desc	Téléporte toutes vos unités mobiles autour du point, avec effets de téléportation
+res_sup_blackhole_desc	RF : 45 micro trous noirs disposés en logo UEF dévorent les unités terrestres ennemies pendant 20/25/30 s
+res_sup_scan_desc	Marqueurs d'attaque pendant 10/15/20 s sur chaque silo nucléaire / Mavor / Paragon ennemi VISIBLE
+res_sup_tac_name	Missile tactique
+res_sup_nuke_name	Frappe nucléaire
+res_sup_laser_name	Balayage orbital
+res_sup_airraid_name	Raid aérien
+res_sup_cluster_name	Tapis de bombes à sous-munitions
+res_sup_emp_name	Frappe IEM
+res_sup_help_name	Renforts
+res_sup_engs_name	Ingénieurs de campagne
+res_sup_turrets_name	Largage de défenses
+res_sup_armor_name	Colonne blindée
+res_sup_airwing_name	Escadre aérienne
+res_sup_convoy_name	Convoi naval
+res_sup_mercs_name	Mercenaires
+res_sup_reserve_name	Réserve du QG
+res_sup_eye_name	Œil orbital
+res_sup_omni_name	Impulsion omni
+res_sup_intercept_name	Interception
+res_sup_blips_name	Faux échos
+res_sup_jam_name	Cristal de brouillage
+res_sup_repair_name	Impulsion de réparation
+res_sup_forsage_name	En avant toute
+res_sup_stim_name	Stimulant de combat
+res_sup_aaumbrella_name	Parapluie de DCA
+res_sup_smoke_name	Écran de fumée
+res_sup_shieldwave_name	Onde de bouclier
+res_sup_evac_name	Évacuation d'urgence
+res_sup_overdrive_name	Surrégime de l'ACU
+res_sup_nshield_name	Parapluie anti-missiles
+res_tier2_name	Niveau technologique 2
+res_tier2_desc	Débloque tout le T2 : unités, bâtiments, améliorations d'usine et améliorations de l'ACU
+res_tier3_name	Niveau technologique 3
+res_tier3_desc	Débloque tout le T3 et les unités expérimentales
+eff_veteran	+%s niv. de vétérance
+eff_regen	+%s PV/s selon le tier
+eff_massrate	+%s masse/s par extracteur
+eff_cost	-%s% de coût
+eff_shield	+%s% boucliers
+eff_sregen	+%s% régén.
+eff_ssize	+%s% rayon
+eff_pct	+%s%
+eff_dmg	+%s% dég.
+eff_rng	+%s% portée
+eff_hp	+%s% PV
+eff_rof	+%s% cadence
+eff_spd	+%s% vitesse
+eff_bp	+%s% puiss. constr.
+eff_massprod	+%s% masse
+eff_energyprod	+%s% énergie
+eff_vision	+%s% vision
+eff_radar	+%s% radar
+eff_pspeed	+%s% vit. projectiles
+eff_plife	+%s% durée projectiles
+labs_title	APERÇU DES RECHERCHES
+labs_hint	Clic G sur un joueur - sa file complète ; molette - défiler
+labs_btn	LABOS
+labs_now	en cours : %s (%s%)
+labs_now_raw	en cours : %s
+labs_idle	inactif
+labs_mass_killed	détruit %s
+labs_more	+%s de plus...
+labs_none	personne ne recherche encore
+labs_flag_paused	 [en pause]
+labs_flag_stalled	 [pas de ressources]
+fac_UEF	UEF
+fac_Aeon	AEON
+fac_Cybran	CYBRAN
+fac_Seraphim	SERAPHIM
+abcat_auras	AURAS DES VÉTÉRANS
+abcat_combat	COMBAT
+abcat_surv	SURVIE
+abcat_econ	ÉCONOMIE ET INGÉNIEURS
+abcat_intel	RENSEIGNEMENT
+supcat_strike	FRAPPES
+supcat_reinf	RENFORTS
+supcat_buff	BONUS DE ZONE
+supcat_intel	RENSEIGNEMENT
+supcat_field	SOUTIENS DE TERRAIN
+res_sup_eng_t1_name	Ingénieur de campagne T1
+res_sup_eng_t1_desc	RF : largue des ingénieurs T1 de votre faction : 1/2/3 unités
+res_sup_field_aa_name	DCA de campagne à distance
+res_sup_field_aa_desc	RF : largue de la DCA mobile de votre faction : 1/2/3 unités
+res_sup_jam_desc	Champ furtif pour vos unités mobiles : rayon 25/35/45, 25/35/45 s, recharge 180 s
+res_sup_field_shield_name	Bouclier de campagne à distance
+res_sup_field_shield_desc	RF : largue un bouclier mobile (Cybran : bouclier furtif) : 1/1/2 unités
+res_sup_field_assault_name	Assaut de campagne à distance
+res_sup_field_assault_desc	RF : largue une unité de siège T3 de votre faction : 1/1/2 unités
+res_sup_sacu_name	Sous-commandant
+res_sup_sacu_desc	RF : largue un commandant blindé de soutien T4 de votre faction
+res_sup_field_intel_name	Renseignement de campagne à distance
+res_sup_field_intel_desc	RF : un poste de renseignement pour 120 s - vision 100, radar 150, omni 100, champ furtif 150
+res_sup_portal_tx_name	Portail d'entrée (TX)
+res_sup_portal_tx_desc	RF : un portail de campagne TX ; il téléporte vos unités terrestres mobiles qui le gardent (rayon 12) vers le RX que vous gardez
+res_sup_portal_rx_name	Portail de sortie (RX)
+res_sup_portal_rx_desc	RF : la moitié réceptrice de la paire de portails
+res_sup_nuke_desc	Frappe nucléaire, recharge 300 s. Tier 1/2/3
+res_sup_field_repair_name	Réparation de campagne
+res_sup_field_repair_desc	RF : champ de réparation unique - chaque unité alliée dans un rayon de 20/25/30 reçoit +3 %/s de régénération (max 200/s) et un signal de réparation
+res_sup_masstele_name	Téléportation de masse
+res_sup_masstele_desc	RF : la première utilisation largue le portail TX, la seconde téléporte vos unités mobiles autour de lui vers le point (rayon 12/16/20) ; le portail reste
+ab_hint2	Clic G - acheter un niveau (Maj x5) · Clic D - annuler · survol - détails
+sup_hint2	Clic G - acheter · Clic D - annuler · Ctrl+Clic G - TIR sur une cible
