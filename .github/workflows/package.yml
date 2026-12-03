@@ -1,4 +1,5 @@
-# [WAFL] DarkSide's Collection i18n - vérifie, exporte les traductions et empaquette le mod.
+# [WAFL] DarkSide's Collection i18n - valide les traductions XLIFF 1.2, génère les tables Lua
+# du mod et l'empaquette.
 # Archive : WAFL_DarkSideI18n_vN-SNAPSHOT.aaaammjj+SHA (branches, PR)
 #           WAFL_DarkSideI18n_vN (tag vN : version validée, publiée en Release)
 name: package
@@ -28,12 +29,29 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/pip
-          key: pip-lupa-${{ runner.os }}-v1
+          key: pip-lupa-lxml-${{ runner.os }}-v1
 
-      - name: Outils (lupa = Lua 5.1)
-        run: python3 -m pip install --quiet lupa
+      - name: Outils (lupa = Lua 5.1, lxml = validation XSD)
+        run: python3 -m pip install --quiet lupa lxml
 
-      - name: Vérification hors jeu (syntaxe, tables, cyrillique restant)
+      - name: XLIFF 1.2 - schéma OASIS transitional (dépôt), marqueurs, cyrillique
+        run: python3 tools/verifier_xliff.py
+
+      # Schéma strict téléchargé chez OASIS (non redistribué dans le dépôt) ; un échec
+      # de téléchargement n'arrête pas la CI, un document invalide si.
+      - name: XLIFF 1.2 - schéma OASIS strict
+        run: |
+          if curl -fsSL --retry 3 -o /tmp/xliff-core-1.2-strict.xsd \
+               https://docs.oasis-open.org/xliff/v1.2/os/xliff-core-1.2-strict.xsd; then
+            python3 tools/verifier_xliff.py /tmp/xliff-core-1.2-strict.xsd
+          else
+            echo "::warning::schéma strict d'OASIS injoignable, validation transitional seulement"
+          fi
+
+      - name: Tables Lua du mod depuis XLIFF
+        run: python3 tools/xliff2lua.py
+
+      - name: Vérification hors jeu du mod (syntaxe Lua, tables, cyrillique restant)
         run: python3 tools/verifier.py
 
       - name: Nom de l'archive
@@ -54,7 +72,7 @@ jobs:
           P="dist/${{ steps.name.outputs.pkg }}"
           mkdir -p "$P"
           cp -r mod/WAFL_DarkSideI18n "$P/"
-          python3 tools/exporter.py "dist/traductions"
+          mkdir -p dist/traductions && cp xliff/*.xlf dist/traductions/
           (cd dist && zip -qr "${{ steps.name.outputs.pkg }}.zip" "${{ steps.name.outputs.pkg }}")
 
       # Artefact = le dossier du mod (GitHub le zippe une seule fois) : à extraire dans mods/.
@@ -64,7 +82,7 @@ jobs:
           path: dist/${{ steps.name.outputs.pkg }}/
           retention-days: 30
 
-      # Tables de traduction à plat (TSV), pour relire ou réutiliser la traduction à jour.
+      # Traductions XLIFF 1.2, pour une plateforme de traduction ou un autre outil (ex. LLM Commander).
       - uses: actions/upload-artifact@v4
         with:
           name: traductions-${{ steps.name.outputs.pkg }}
@@ -76,5 +94,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "dist/${{ steps.name.outputs.pkg }}.zip" dist/traductions/*.tsv \
+          gh release create "$GITHUB_REF_NAME" "dist/${{ steps.name.outputs.pkg }}.zip" dist/traductions/*.xlf \
             --title "${{ steps.name.outputs.pkg }}" --notes "Version validée en partie. Auteur : Wafèlmolt."

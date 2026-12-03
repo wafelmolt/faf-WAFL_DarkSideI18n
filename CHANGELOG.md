@@ -4,9 +4,15 @@
 Le numéro de version est celui du mod (`version` dans `mod_info.lua`, suffixe `vN` de l'uid).
 Les archives non validées en partie s'appellent `-SNAPSHOT.aaaammjj+SHA`.
 
-## [À venir]
-- Descriptions d'unités générées en russe par Dark Legacy (~118 descriptions, ~100 mots, relevées dans
-  la partie game_28212625) : pas encore couvertes par `blueprints.lua`.
+## [Non publié] — v5 (même version : tables générées identiques)
+### Modifié
+- Traductions au format standard **XLIFF 1.2** (OASIS), seule source : `xliff/fr.xlf`, `xliff/en.xlf`, avec
+  le texte russe d'origine en source et l'anglais d'origine en note. Les tables Lua du mod sont générées
+  par `tools/xliff2lua.py` (identiques à celles de la v5, vérifié table par table).
+- CI : validation par le schéma XLIFF 1.2 d'OASIS (transitional dans le dépôt, strict téléchargé),
+  contrôle des marqueurs `%s` / `%1` ; artefact `traductions-…` en XLIFF au lieu de TSV.
+### Retiré
+- `traductions/*.tsv` et `tools/exporter.py` (remplacés par les fichiers XLIFF).
 
 ## [v5] — 01/12/2026
 ### Modifié

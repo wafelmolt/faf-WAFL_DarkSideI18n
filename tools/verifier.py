@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Vérifie le mod hors jeu (Lua 5.1 via lupa) : syntaxe de chaque fichier .lua,
 tables de traduction chargeables, mêmes clés en fr et en, aucun cyrillique restant
-dans les traductions. Usage : python3 tools/verifier.py [dossier du mod]"""
+dans les traductions. À lancer après tools/xliff2lua.py.
+Usage : python3 tools/verifier.py [dossier du mod]"""
 import os, re, sys
 from lupa import lua51
 
