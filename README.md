@@ -11,30 +11,47 @@ Télécharger l'artefact `WAFL_DarkSideI18n_vN-SNAPSHOT…` de la dernière CI (
 Release d'une version validée, et placer le dossier `WAFL_DarkSideI18n` dans
 `My Games/Gas Powered Games/Supreme Commander Forged Alliance/mods/`.
 
+## Traductions : XLIFF 1.2 (OASIS)
+La seule source des traductions est `xliff/<langue>.xlf`, au format standard
+[XLIFF 1.2](https://docs.oasis-open.org/xliff/v1.2/os/xliff-core.html) : il s'ouvre dans Weblate, Crowdin,
+Phrase, memoQ, Trados, Poedit, Virtaal… Les tables Lua du mod (`lua/i18n/<langue>/*.lua`) en sont
+**générées** par `tools/xliff2lua.py` et ne sont pas versionnées.
+
+- Un fichier par langue cible ; langue source = le **russe** des mods de DarkSide.
+- Un élément `<file>` par table du mod (`original`) : `researchmode`, `suv`, `lobby`, `moddesc`, `misc`,
+  `blueprints`.
+- `<trans-unit>` : `resname` = clé du mod d'origine (`lobby` : `<clé d'option>/<champ>`) ; `<source>` = texte
+  russe d'origine ; `<target>` = traduction ; `<note from="en">` = anglais d'origine quand il existe.
+- `blueprints` : `<source>` = texte russe exact du plan ; `resname="motif"` = motif Lua (`string.gsub`) pour
+  les textes générés (« Щит: N HP… », « Mk1-3 »), avec `%1`, `%2`… dans la traduction.
+- Une unité sans `<target>`, ou à l'état `new` / `needs-translation`, n'est pas générée : le jeu garde le
+  texte d'origine.
+
+Ajouter une langue : copier `xliff/en.xlf` en `xliff/<code>.xlf`, changer `target-language`, traduire, puis
+ajouter le code à `SUPPORTED` dans `mod/WAFL_DarkSideI18n/lua/i18n/core.lua`.
+
 ## Contenu du dépôt
 | Chemin | Rôle |
 |---|---|
-| `mod/WAFL_DarkSideI18n/` | le mod tel qu'il est chargé par le jeu |
-| `mod/.../lua/i18n/<langue>/*.lua` | **tables de traduction de référence** (une table `T` par fichier) |
-| `traductions/*.tsv` | documents de travail d'origine (Research Mode, Supreme Unit Viewer) |
-| `tools/verifier.py` | vérification hors jeu : syntaxe Lua, tables, aucun cyrillique restant |
-| `tools/exporter.py` | export de toutes les tables en TSV (`fichier`, `cle`, `texte`) |
-| `tools/generation/` | scripts d'extraction et de génération de la v1 (chemins `/tmp/work` en dur) |
+| `xliff/*.xlf` | **traductions de référence** (XLIFF 1.2) |
+| `mod/WAFL_DarkSideI18n/` | le mod (code), sans les tables générées |
+| `schemas/` | schéma XLIFF 1.2 transitional d'OASIS et `xml.xsd` du W3C, pour valider hors ligne |
+| `tools/xliff2lua.py` | génère les tables Lua du mod depuis XLIFF |
+| `tools/verifier_xliff.py` | schéma, identifiants uniques, marqueurs (`%s`, `%1`…), aucun cyrillique traduit |
+| `tools/verifier.py` | vérification hors jeu du mod généré : syntaxe Lua, tables |
+| `tools/generation/` | scripts d'extraction de la v1 et migration Lua → XLIFF (`lua2xliff.py`) |
 | `ETAT.md` | notes de suivi et tests à faire en jeu |
 
-### Fichiers de traduction
-- `researchmode.lua`, `suv.lua`, `misc.lua` : clé du `loc.lua` du mod d'origine → texte.
-- `lobby.lua` : clé d'option du lobby → `label`, `help`, aide de chaque valeur.
-- `moddesc.lua` : nom du mod → description dans le gestionnaire de mods.
-- `blueprints.lua` : `exact` = texte russe exact → traduction ; `patterns` = paires
-  `{ motif Lua, remplacement }` pour les textes générés (« Щит: N HP… », « Mk1-3 »).
-
-Ajouter une langue : copier `lua/i18n/en/` en `lua/i18n/<code>/`, traduire, ajouter le code à
-`SUPPORTED` dans `lua/i18n/core.lua`.
+## Construire en local
+```bash
+python3 -m pip install lupa lxml
+python3 tools/verifier_xliff.py && python3 tools/xliff2lua.py && python3 tools/verifier.py
+```
+Le dossier `mod/WAFL_DarkSideI18n` est alors complet et peut être copié dans `mods/`.
 
 ## Récupérer la traduction à jour
-Chaque CI publie un artefact `traductions-…` avec `fr.tsv` et `en.tsv` (toutes les tables à plat), et
-chaque Release les joint. En local : `python3 -m pip install lupa && python3 tools/exporter.py`.
+Les fichiers `xliff/*.xlf` de `main`, ou l'artefact `traductions-…` de chaque CI (joint aussi à chaque
+Release).
 
 ## Contribuer
 Branches et pull requests, pas de push direct sur `main`. La CI vérifie et produit l'archive
