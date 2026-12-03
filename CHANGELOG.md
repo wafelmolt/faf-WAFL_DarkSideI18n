@@ -11,6 +11,8 @@ Les archives non validées en partie s'appellent `-SNAPSHOT.aaaammjj+SHA`.
   par `tools/xliff2lua.py` (identiques à celles de la v5, vérifié table par table).
 - CI : validation par le schéma XLIFF 1.2 d'OASIS (transitional dans le dépôt, strict téléchargé),
   contrôle des marqueurs `%s` / `%1` ; artefact `traductions-…` en XLIFF au lieu de TSV.
+- Archive du mod : le dossier `xliff/` est joint dans `WAFL_DarkSideI18n/xliff/`, pour les outils qui lisent la
+  traduction de la version installée (pont de LLM Commander).
 ### Retiré
 - `traductions/*.tsv` et `tools/exporter.py` (remplacés par les fichiers XLIFF).
 
