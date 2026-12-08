@@ -6,6 +6,7 @@ Les archives non validées en partie s'appellent `-SNAPSHOT.aaaammjj+SHA`.
 
 ## [Non publié] — v5 (même version : tables générées identiques)
 ### Modifié
+- CI : vérifie que tous les `.lua` du mod se chargent sous Lua 5.0 (version du moteur de FA, compilée depuis lua/lua tag v5.0) avec `tools/check_lua50.sh`.
 - Traductions au format standard **XLIFF 1.2** (OASIS), seule source : `xliff/fr.xlf`, `xliff/en.xlf`, avec
   le texte russe d'origine en source et l'anglais d'origine en note. Les tables Lua du mod sont générées
   par `tools/xliff2lua.py` (identiques à celles de la v5, vérifié table par table).
