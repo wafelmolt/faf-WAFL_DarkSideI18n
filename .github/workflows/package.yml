@@ -51,6 +51,15 @@ jobs:
       - name: Tables Lua du mod depuis XLIFF
         run: python3 tools/xliff2lua.py
 
+      - name: Cache Lua 5.0 (version du moteur FA)
+        uses: actions/cache@v4
+        with:
+          path: .cache/lua50
+          key: lua50-${{ runner.os }}-v1
+
+      - name: Chargement du mod sous Lua 5.0 (celui du jeu)
+        run: tools/check_lua50.sh
+
       - name: Vérification hors jeu du mod (syntaxe Lua, tables, cyrillique restant)
         run: python3 tools/verifier.py
 
