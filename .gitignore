@@ -2,3 +2,5 @@ dist/
 __pycache__/
 # tables Lua générées depuis xliff/ par tools/xliff2lua.py
 mod/WAFL_DarkSideI18n/lua/i18n/*/
+
+/.cache/
