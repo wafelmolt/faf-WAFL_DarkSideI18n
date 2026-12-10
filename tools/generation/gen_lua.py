@@ -21,7 +21,6 @@ def tsv(*fs):
 import glob
 write('fr','researchmode',flat(tsv(*sorted(glob.glob('/tmp/work/rm_fr_*.tsv')))),'Research Mode, modules/loc.lua')
 write('en','researchmode',flat(tsv('/tmp/work/rm_en.tsv')),'Research Mode, modules/loc.lua (entrées restées en russe)')
-write('fr','suv',flat(tsv('/tmp/work/suv_fr.tsv')),'Supreme Unit Viewer, modules/loc.lua')
 for lang in ('fr','en'):
     opts=json.load(open(f'/tmp/work/rmopts_{lang}.json')); opts.update(misc.DLAI[lang])
     body='T = {\n'

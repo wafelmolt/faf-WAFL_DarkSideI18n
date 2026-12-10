@@ -18,7 +18,7 @@ Archives not yet validated in game are named `-SNAPSHOT.yyyymmdd+SHA`.
 - Mod archive: the `xliff/` folder is shipped in `WAFL_DarkSideI18n/xliff/`, for tools that read the
   installed version's translation (LLM Commander bridge).
 ### Removed
-- Supreme Unit Viewer (third-party mod outside the DarkSide pack) and its `suv` table.
+- Supreme Unit Viewer (hook, `suv` table, 62 keys, mod description): third-party mod outside the DarkSide pack, unknown author and license, no longer used.
 - `traductions/*.tsv` and `tools/exporter.py` (replaced by the XLIFF files).
 
 ## [v5] — 2026-12-01

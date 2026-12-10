@@ -24,7 +24,7 @@ lire = lambda p: open(p, encoding='utf-8', errors='replace').read()
 
 
 def loc_S(path):
-    """Table S d'un loc.lua (Research Mode, Supreme Unit Viewer) : clé -> (en, ru), dans l'ordre."""
+    """Table S d'un loc.lua : clé -> (en, ru), dans l'ordre."""
     src = lire(path)
     i = src.index('local S = {'); j = src.index('\n}\n', i) + 3
     S = L.execute(src[i:j] + '\nreturn S')
@@ -60,7 +60,6 @@ def descriptions():
 
 
 RM = loc_S(os.path.join(MODS, 'researchmode', 'modules', 'loc.lua'))
-SUV = loc_S(os.path.join(MODS, 'SupremeUnitViewer', 'modules', 'loc.lua'))
 OPTS = options(os.path.join(MODS, 'researchmode', 'lua', 'AI', 'LobbyOptions', 'lobbyoptions.lua'))
 OPTS.update(options(os.path.join(MODS, 'DarkLegacyAI', 'lua', 'AI', 'LobbyOptions', 'lobbyoptions.lua')))
 DESC = descriptions()
@@ -68,7 +67,6 @@ MISC = {'hotkey_areareclaim': ('DarkLegacy, lua/ui/AreaReclaim.lua', 'DL: рам
 
 FICHIERS = [
     ('researchmode', 'Research Mode, modules/loc.lua : clé -> texte du panneau'),
-    ('suv', 'Supreme Unit Viewer, modules/loc.lua : clé -> texte'),
     ('lobby', "Options du lobby de Research Mode et DarkLegacyAI : <clé d'option>/<champ>"),
     ('moddesc', 'Descriptions du gestionnaire de mods : nom du mod -> description'),
     ('misc', 'Textes divers'),
@@ -84,8 +82,8 @@ def h(s):
 def unites(nom, T):
     """Liste de dict(id, resname, source, target, notes) dans un ordre stable."""
     u = []
-    if nom in ('researchmode', 'suv'):
-        S = RM if nom == 'researchmode' else SUV
+    if nom == 'researchmode':
+        S = RM
         cles = [k for k in S if T[k] is not None] + sorted(k for k in T.keys() if k not in S)
         for k in cles:
             en, ru = S.get(k, (None, None))
