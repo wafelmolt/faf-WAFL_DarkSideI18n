@@ -21,7 +21,6 @@ Aucun mod d'origine modifié, rien côté simulation : pas de risque de désynch
 | Research Mode v100 | 94 options du lobby (libellé, aide, aide des valeurs) | `lua/AI/LobbyOptions/lobbyoptions.lua` du patch : importe le fichier d'options de RM (même table grâce au cache d'import) et la modifie sur place |
 | DarkLegacyAI | option `DLAIMiniExps` | idem |
 | DarkLegacy, DarkLegacy Units, GW, LegacyACU, Strategic Escalation | 246 textes de plans (descriptions, noms, améliorations, emplacements Щит/Регенерация/Броня) + familles générées par `Blueprints.lua` (« Щит: N HP… », « Mk1-3 ») | hook `gamemain.lua` : `__blueprints` de l'interface seulement, avant `CreateUI` |
-| Supreme Unit Viewer | 62 clés (français seulement, l'anglais existe déjà) | hook `hook/mods/SupremeUnitViewer/modules/loc.lua` |
 | 10 mods | descriptions dans le gestionnaire de mods | dans le lobby, par nom de mod (meilleur effort) |
 | DarkLegacy | libellé F1 du raccourci de récupération de zone | hook `hook/mods/DarkLegacy/lua/ui/AreaReclaim.lua` |
 
@@ -30,7 +29,7 @@ Les plans de la **simulation** restent en russe exprès : RM y repère les amél
 
 ## Tests hors jeu (Lua 5.1 via lupa, fichiers réels du pack)
 - Syntaxe de tous les fichiers ; options du lobby RM + DLAI traduites (95) en fr et en, intactes en ru.
-- Panneau RM et SUV : T/TF/TF2 avec substitution des `%s` ; clé inconnue → comportement d'origine.
+- Panneau RM : T/TF/TF2 avec substitution des `%s` ; clé inconnue → comportement d'origine.
 - 246 textes de plans + familles générées : 0 reste en cyrillique en fr et en ; balise `<LOC clé>` conservée.
 
 ## À vérifier en jeu
@@ -38,7 +37,7 @@ Les plans de la **simulation** restent en russe exprès : RM y repère les amél
 - Lobby, AI Options : les options « RM : … » et « DLAI : … » en français. **Point incertain** : si la liste de
   mods du lobby n'inclut pas les mods d'interface, la ligne de log n'apparaît pas et les options restent en russe ;
   solution v2 : passer le patch en mod de simulation (`ui_only = false`).
-- Panneau Research Mode, fiches d'unités (DarkLegacy Units, GW), améliorations d'ACU LegacyACU, Supreme Unit Viewer.
+- Panneau Research Mode, fiches d'unités (DarkLegacy Units, GW), améliorations d'ACU LegacyACU.
 
 ## Sources
 `sources/` : extraction (`extract.py`, `dump_*.py`), traductions (`*.tsv`, `misc.py`, `gen_opts*.py`, `gen_bp.py`),

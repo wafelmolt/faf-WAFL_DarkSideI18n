@@ -2,7 +2,7 @@ name = "[WAFL] DarkSide's Collection i18n"
 version = 5
 uid = "225ee512-1e6a-wafl-4aae-bc5559adv5"
 copyright = ""
-description = [[Traduit en français (client FR) ou en anglais (autres langues) les textes restés en russe des mods de DarkSide : Research Mode (panneau et options du lobby), DarkLegacyAI (option du lobby), descriptions d'unités et d'améliorations de DarkLegacy, DarkLegacy Units, GW, LegacyACU et Strategic Escalation, Supreme Unit Viewer, descriptions des mods. Mod d'interface : ne touche pas à la simulation, les mods d'origine ne sont pas modifiés.
+description = [[Traduit en français (client FR) ou en anglais (autres langues) les textes restés en russe des mods de DarkSide : Research Mode (panneau et options du lobby), DarkLegacyAI (option du lobby), descriptions d'unités et d'améliorations de DarkLegacy, DarkLegacy Units, GW, LegacyACU et Strategic Escalation, descriptions des mods. Mod d'interface : ne touche pas à la simulation, les mods d'origine ne sont pas modifiés.
 Translates the Russian-only texts of DarkSide's mods into French (FR client) or English (any other language). UI-only: no simulation change, original mods untouched.]]
 author = "Wafèlmolt"
 url = ""
