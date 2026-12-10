@@ -2,7 +2,7 @@
 
 Mod d'interface pour Forged Alliance Forever qui traduit en **français** (client FR) ou en **anglais**
 (toute autre langue) les textes restés en russe des mods de DarkSide : Research Mode, DarkLegacyAI,
-DarkLegacy, DarkLegacy Units, GW, LegacyACU, Strategic Escalation, Supreme Unit Viewer.
+DarkLegacy, DarkLegacy Units, GW, LegacyACU, Strategic Escalation.
 Client russe : rien ne change. `ui_only = true` : aucun effet sur la simulation, pas de désynchro,
 les mods d'origine ne sont pas modifiés. Auteur : **Wafèlmolt**.
 
@@ -18,7 +18,7 @@ Phrase, memoQ, Trados, Poedit, Virtaal… Les tables Lua du mod (`lua/i18n/<lang
 **générées** par `tools/xliff2lua.py` et ne sont pas versionnées.
 
 - Un fichier par langue cible ; langue source = le **russe** des mods de DarkSide.
-- Un élément `<file>` par table du mod (`original`) : `researchmode`, `suv`, `lobby`, `moddesc`, `misc`,
+- Un élément `<file>` par table du mod (`original`) : `researchmode`, `lobby`, `moddesc`, `misc`,
   `blueprints`.
 - `<trans-unit>` : `resname` = clé du mod d'origine (`lobby` : `<clé d'option>/<champ>`) ; `<source>` = texte
   russe d'origine ; `<target>` = traduction ; `<note from="en">` = anglais d'origine quand il existe.

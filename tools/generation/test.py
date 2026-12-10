@@ -1,8 +1,8 @@
 import os,json,re,glob
 from lupa import lua51
 B='/tmp/build/WAFL_DarkSideI18n'; A='/tmp/allmods'
-MAP={'/mods/wafl_darksidei18n':B,'/mods/researchmode':A+'/researchmode','/mods/supremeunitviewer':A+'/SupremeUnitViewer','/mods/darklegacyai':A+'/DarkLegacyAI','/mods/darklegacy':A+'/DarkLegacy'}
-HOOK={'/mods/researchmode/modules/loc.lua':B+'/hook/mods/researchmode/modules/loc.lua','/mods/supremeunitviewer/modules/loc.lua':B+'/hook/mods/SupremeUnitViewer/modules/loc.lua'}
+MAP={'/mods/wafl_darksidei18n':B,'/mods/researchmode':A+'/researchmode','/mods/darklegacyai':A+'/DarkLegacyAI','/mods/darklegacy':A+'/DarkLegacy'}
+HOOK={'/mods/researchmode/modules/loc.lua':B+'/hook/mods/researchmode/modules/loc.lua'}
 def real(p):
     p=p.lower()
     for k,v in MAP.items():
@@ -53,8 +53,6 @@ for lang in ('fr','us','ru'):
       print('desc RM:', string.sub(MODS[1].description,1,60))
       local loc = import('/mods/researchmode/modules/loc.lua')
       print(loc.T('panel_title'), loc.TF('hk_buy',3), loc.TF2('tt_buff_level_q',4,2), loc.T('res_sup_nuke_desc'), loc.TF('ltt_r2', 60), loc.T('nonexistent_key'))
-      local s = import('/mods/SupremeUnitViewer/modules/loc.lua')
-      print(s.T('search_label'), s.TF2('page_of',1,9))
     ''')
     # count remaining cyr in RM T for all keys
     L.execute('''

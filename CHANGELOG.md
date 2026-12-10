@@ -15,6 +15,7 @@ Les archives non validées en partie s'appellent `-SNAPSHOT.aaaammjj+SHA`.
 - Archive du mod : le dossier `xliff/` est joint dans `WAFL_DarkSideI18n/xliff/`, pour les outils qui lisent la
   traduction de la version installée (pont de LLM Commander).
 ### Retiré
+- Supreme Unit Viewer (hook, table `suv`, 62 clés, description du mod) : mod tiers hors pack DarkSide, auteur et licence inconnus, plus utilisé.
 - `traductions/*.tsv` et `tools/exporter.py` (remplacés par les fichiers XLIFF).
 
 ## [v5] — 01/12/2026
