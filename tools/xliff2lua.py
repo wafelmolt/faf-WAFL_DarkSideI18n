@@ -14,7 +14,6 @@ MOD = sys.argv[1] if len(sys.argv) > 1 else os.path.join(RACINE, 'mod', 'WAFL_Da
 NON_TRADUIT = {'new', 'needs-translation'}
 TITRES = {
     'researchmode': 'Research Mode, modules/loc.lua',
-    'suv': 'Supreme Unit Viewer, modules/loc.lua',
     'lobby': "options du lobby (Research Mode, DarkLegacyAI), par clé d'option",
     'moddesc': 'descriptions des mods, par nom de mod',
     'misc': 'textes divers',

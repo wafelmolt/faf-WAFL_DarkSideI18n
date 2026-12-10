@@ -28,10 +28,6 @@ Les explosions d'artillerie suivent le vrai rayon de dégâts ; l'artillerie mob
 Historique des versions dans README.txt.""",
 'Research Mode': """Research Mode - panneau de recherche à la Supreme Commander 2 pour FAF classique (pas de bâtiment séparé comme dans BrewLAN) : les niveaux technologiques, les bonus d'armée et les unités des autres mods se recherchent d'abord, puis se construisent.
 Détails et historique des versions dans README.txt.""",
-'Supreme Unit Viewer': """Supreme Unit Viewer - base d'unités en jeu, sur le modèle de celle du client FAF.
-Fenêtre listant TOUTES les unités de la partie (FAF de base + tous les mods actifs) : filtres par faction, tier et classe, recherche par nom ; tri en cliquant un en-tête de colonne (PV, DPS, masse, énergie, durée) ; comparaison de 4 unités à la fois avec toutes les caractéristiques et les meilleures valeurs en surbrillance.
-Ouvrir : Ctrl+Alt+U ou le bouton-icône au bord gauche de l'écran.
-Mod d'interface seulement : ne change pas la simulation, marche en replay et en observateur.""",
 },
 'en': {
 'Adaptive Shields': """Adaptive shields for FAF: no passive energy drain while the dome is up. Energy is spent only on regeneration: the more damaged the dome, the faster it regenerates, and the faster the regen, the higher the energy cost (1 restored HP = N energy). Out of energy, the shield does not drop, it just stops regenerating.
